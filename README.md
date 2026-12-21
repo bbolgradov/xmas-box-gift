@@ -57,11 +57,27 @@ A short repository name gives a short URL, and a short URL gives a simpler QR co
 
 ## 4. QR code for the 3D print
 
-- Make the QR code from the final GitHub Pages URL, with error correction level **H**.
-- Keep a white border ("quiet zone") of 4 squares around the code.
-- Make each square at least 2.5–3 mm for a print with a 0.4 mm nozzle.
-- Use two high-contrast colours (for example a filament change: white base, black squares).
-- Scan the printed box with a phone **before** you put the gift inside.
+`tools/qr.py` makes the QR code for the live URL. The files go into `print/`:
+
+```bash
+uv run --with segno python tools/qr.py            # 60 mm plate
+uv run --with segno python tools/qr.py --size 80  # 80 mm plate
+```
+
+| File | Use |
+|---|---|
+| `qr-combined.stl` | One-colour printer: print it and change the filament at the height that the script prints (2.0 mm). |
+| `qr-plate.stl` + `qr-code.stl` | Multi-colour printer (AMS/MMU): load both as one object with two parts, light plate and dark squares. |
+| `qr-modules.svg` | Only the dark squares: import into your CAD or slicer to emboss the code on the box model. |
+| `qr.svg`, `qr.png` | Black on white, for a screen or paper scan test. |
+
+Options: `--size` (plate mm), `--border` (light border in squares), `--base` (plate mm),
+`--relief` (square height mm), `--error` (`l`, `m`, `q`, `h`).
+
+- Default error correction is **Q** (25% repair). It keeps a 33×33 grid; **H** needs 37×37 with smaller squares.
+- Use two high-contrast colours: a light plate and black squares.
+- A larger plate is easier to print and to scan. Squares of 1.5 mm work with a 0.4 mm nozzle; 2 mm or more is safer.
+- Scan the printed code with a phone **before** you put the gift inside.
 
 ## Notes
 
