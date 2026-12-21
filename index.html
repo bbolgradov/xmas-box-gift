@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Заключеният подарък</title>
+<meta name="description" content="Коледна игра: реши 15 задачи за умножение, събери и извади отговорите и открий кода на катинара.">
+<meta name="theme-color" content="#8f1428">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lobster&family=Nunito:wght@700;800;900&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-phase="intro">
+<canvas id="snow" aria-hidden="true"></canvas>
+
+<header class="top">
+  <ol id="garland" class="garland" aria-label="Решени задачи"></ol>
+  <button id="mute" class="mute" type="button" aria-label="Звук" aria-pressed="false">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path class="on" d="M12 3a6 6 0 0 0-6 6v4l-2 3h16l-2-3V9a6 6 0 0 0-6-6zm-2 15a2 2 0 0 0 4 0z"/><path class="off" d="M3 3l18 18" stroke-width="2.4" stroke-linecap="round"/></svg>
+  </button>
+</header>
+
+<main>
+  <!-- 1. Start -->
+  <section id="intro" class="screen intro">
+    <svg class="gift" viewBox="0 0 260 250" role="img" aria-label="Подарък, заключен с катинар">
+      <defs>
+        <linearGradient id="gBox" x1="0" x2="1"><stop offset="0" stop-color="#2a9160"/><stop offset="1" stop-color="#145a3a"/></linearGradient>
+        <linearGradient id="gLid" x1="0" x2="1"><stop offset="0" stop-color="#33a56f"/><stop offset="1" stop-color="#1b6e47"/></linearGradient>
+        <linearGradient id="gGold" x1="0" x2="1"><stop offset="0" stop-color="#ffe08a"/><stop offset="1" stop-color="#d1962c"/></linearGradient>
+        <linearGradient id="gSteel" x1="0" x2="1"><stop offset="0" stop-color="#f4f6f8"/><stop offset="1" stop-color="#9aa3ad"/></linearGradient>
+      </defs>
+      <ellipse cx="130" cy="238" rx="112" ry="9" fill="#3b0710" opacity=".45"/>
+      <rect x="36" y="112" width="188" height="124" rx="6" fill="url(#gBox)"/>
+      <rect x="117" y="112" width="26" height="124" fill="url(#gGold)"/>
+      <rect x="26" y="88" width="208" height="34" rx="7" fill="url(#gLid)"/>
+      <rect x="36" y="122" width="188" height="8" fill="#0b3a24" opacity=".35"/>
+      <rect x="115" y="88" width="30" height="34" fill="url(#gGold)"/>
+      <path d="M26 96c14-10 30 2 46-4s30-8 46 0 34 6 50-2 36-4 52 6c4 2 6 4 4 8H26z" fill="#fff"/>
+      <path d="M130 90C100 34 54 52 78 90z" fill="url(#gGold)"/>
+      <path d="M130 90C160 34 206 52 182 90z" fill="url(#gGold)"/>
+      <path d="M130 90C108 52 84 60 92 86z" fill="#b67d1f" opacity=".35"/>
+      <path d="M130 90C152 52 176 60 168 86z" fill="#b67d1f" opacity=".35"/>
+      <circle cx="130" cy="88" r="11" fill="#e9b949"/>
+      <path d="M112 166v-16a18 18 0 0 1 36 0v16" fill="none" stroke="url(#gSteel)" stroke-width="8"/>
+      <rect x="98" y="160" width="64" height="54" rx="10" fill="url(#gGold)"/>
+      <rect x="98" y="204" width="64" height="10" rx="5" fill="#a8721e" opacity=".5"/>
+      <g font-family="Nunito, sans-serif" font-weight="900" font-size="20" fill="#ffe9b0" text-anchor="middle">
+        <rect x="106" y="171" width="15" height="24" rx="3" fill="#24140f"/><text x="113.5" y="190">?</text>
+        <rect x="122.5" y="171" width="15" height="24" rx="3" fill="#24140f"/><text x="130" y="190">?</text>
+        <rect x="139" y="171" width="15" height="24" rx="3" fill="#24140f"/><text x="146.5" y="190">?</text>
+      </g>
+      <g fill="#ffe9b0"><path d="M42 40l3 8 8 3-8 3-3 8-3-8-8-3 8-3z"/><path d="M214 22l2 6 6 2-6 2-2 6-2-6-6-2 6-2z"/><path d="M226 70l2 5 5 2-5 2-2 5-2-5-5-2 5-2z"/></g>
+    </svg>
+    <h1>Заключеният подарък</h1>
+    <p id="hello" class="lead">Здравей!</p>
+    <p class="lead">Подаръкът ти е заключен с катинар с три цифри. Дядо Коледа скри кода в 15 задачи за умножение. Реши ги, после събери и извади отговорите и ще откриеш кода!</p>
+    <button id="start" class="big" type="button">Започни</button>
+    <button id="restart" class="link" type="button" hidden>Започни отначало</button>
+  </section>
+
+  <!-- 2. Questions and steps -->
+  <section id="game" class="screen game" hidden>
+    <ol id="strip" class="strip" aria-label="Тайната формула"></ol>
+    <div id="lock" class="lock">
+      <svg class="shackle" viewBox="0 0 200 120" aria-hidden="true">
+        <defs><linearGradient id="steel" x1="0" x2="1"><stop offset="0" stop-color="#fdfdfd"/><stop offset=".5" stop-color="#c3c9d0"/><stop offset="1" stop-color="#7f8892"/></linearGradient></defs>
+        <path d="M34 120V86a66 66 0 0 1 132 0v34" fill="none" stroke="url(#steel)" stroke-width="26"/>
+      </svg>
+      <div class="body">
+        <div id="screen" class="display" aria-live="polite">
+          <span id="qx"></span><span class="eq">=</span><span id="ans" class="ans">?</span>
+        </div>
+        <div id="wheels" class="wheels" aria-hidden="true"></div>
+        <p id="label" class="label"></p>
+      </div>
+    </div>
+    <p id="msg" class="msg" aria-live="polite"></p>
+    <div id="pad" class="pad"></div>
+    <div id="win" class="win">
+      <p class="lead">Завърти колелцата на катинара на <b id="codeText"></b> и отвори подаръка си.</p>
+      <p class="merry">Весела Коледа!</p>
+      <button id="again" class="link" type="button">Играй отначало</button>
+    </div>
+  </section>
+
+  <!-- 3. The secret formula -->
+  <section id="formula" class="screen formula" hidden>
+    <h2>Тайната формула</h2>
+    <p class="lead">Браво! Реши всички 15 задачи. Сега събери и извади отговорите точно в този ред. Ще смяташ стъпка по стъпка.</p>
+    <ol id="tags" class="tags"></ol>
+    <button id="toSteps" class="big" type="button">Да смятаме!</button>
+  </section>
+</main>
+
+<div class="drift" aria-hidden="true"></div>
+
+<script src="config.js"></script>
+<script src="puzzle.js"></script>
+<script src="game.js"></script>
+</body>
+</html>
