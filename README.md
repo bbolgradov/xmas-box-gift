@@ -74,7 +74,7 @@ uv run --with segno python tools/qr.py --size 80  # 80 mm plate
 Options: `--size` (plate mm), `--border` (light border in squares), `--base` (plate mm),
 `--relief` (square height mm), `--error` (`l`, `m`, `q`, `h`).
 
-- Default error correction is **Q** (25% repair). It keeps a 33×33 grid; **H** needs 37×37 with smaller squares.
+- Default error correction is **L** (7% repair). It gives a 29×29 grid with the largest squares; use `--error q` for 25% repair (33×33).
 - Use two high-contrast colours: a light plate and black squares.
 - A larger plate is easier to print and to scan. Squares of 1.5 mm work with a 0.4 mm nozzle; 2 mm or more is safer.
 - Scan the printed code with a phone **before** you put the gift inside.

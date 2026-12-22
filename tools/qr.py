@@ -141,7 +141,7 @@ def main():
     ap.add_argument("--border", type=int, default=3, help="light border around the code, in squares (default 3)")
     ap.add_argument("--base", type=float, default=2.0, help="plate thickness in mm (default 2.0)")
     ap.add_argument("--relief", type=float, default=1.0, help="height of the raised squares in mm (default 1.0)")
-    ap.add_argument("--error", default="q", choices="lmqh", help="error correction level (default q)")
+    ap.add_argument("--error", default="l", choices="lmqh", help="error correction level (default l)")
     ap.add_argument("--out", default=os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "print"))
     a = ap.parse_args()
 
