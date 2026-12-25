@@ -75,8 +75,8 @@
         <div id="wheels" class="wheels" aria-hidden="true"></div>
         <p id="label" class="label"></p>
       </div>
+      <p id="msg" class="msg" aria-live="polite"></p>
     </div>
-    <p id="msg" class="msg" aria-live="polite"></p>
     <div id="pad" class="pad"></div>
     <div id="win" class="win">
       <p class="lead">Завърти колелцата на катинара на <b id="codeText"></b> и отвори подаръка си.</p>
@@ -95,6 +95,14 @@
 </main>
 
 <div class="drift" aria-hidden="true"></div>
+
+<!-- Asks before the progress or the result is cleared. game.js sets the text. -->
+<dialog id="confirm" class="confirm" aria-labelledby="confirmTitle" aria-describedby="confirmText">
+  <h2 id="confirmTitle">Отначало?</h2>
+  <p id="confirmText" class="lead"></p>
+  <button id="confirmNo" class="big" type="button" autofocus>Не, върни ме</button>
+  <button id="confirmYes" class="link" type="button">Да, започни отначало</button>
+</dialog>
 
 <script src="config.js"></script>
 <script src="puzzle.js"></script>

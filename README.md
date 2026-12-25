@@ -85,3 +85,4 @@ Options: `--size` (plate mm), `--border` (light border in squares), `--base` (pl
   A child will probably not look there.
 - After a wrong answer the game says "try again". After two wrong answers it gives a hint.
 - Progress is saved on the device, so the player can close the page and continue later.
+- "Start again" (start screen) and "play again" (end screen) ask for confirmation before they clear the progress.

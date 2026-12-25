@@ -229,7 +229,7 @@
       const q = Q[st.q];
       const n = Math.min(q.a, q.b);
       const m = Math.max(q.a, q.b);
-      return `Подсказка: ${q.a} × ${q.b} = ${Array(n).fill(m).join(" + ")}`;
+      return `Подсказка:\n${q.a} × ${q.b} = ${Array(n).fill(m).join(" + ")}`;
     }
     const s = S[st.s];
     const op = sym(s.sign);
@@ -237,15 +237,15 @@
     const ones = s.y % 10;
     if (tens && ones) {
       const mid = s.x + s.sign * tens;
-      return `Подсказка: първо ${s.x} ${op} ${tens} = ${mid}, после ${mid} ${op} ${ones} = ?`;
+      return `Подсказка:\nпърво ${s.x} ${op} ${tens} = ${mid}, после ${mid} ${op} ${ones} = ?`;
     }
     if (tens) {
       const n = tens / 10;
       const word = n === 1 ? "десетица" : "десетици";
       const verb = s.sign > 0 ? `Добави ${n === 1 ? "я" : "ги"} към` : `Извади ${n === 1 ? "я" : "ги"} от`;
-      return `Подсказка: ${tens} е ${n} ${word}. ${verb} ${s.x}.`;
+      return `Подсказка:\n${tens} е ${n} ${word}. ${verb} ${s.x}.`;
     }
-    return `Подсказка: преброй ${ones} ${s.sign > 0 ? "напред" : "назад"} от ${s.x}.`;
+    return `Подсказка:\nпреброй ${ones} ${s.sign > 0 ? "напред" : "назад"} от ${s.x}.`;
   }
 
   function check() {
@@ -321,13 +321,8 @@
     if (st.phase === "intro") { st.phase = "mult"; save(); }
     render();
   });
-  $("restart").addEventListener("click", () => {
-    audio();
-    st = fresh();
-    st.phase = "mult";
-    save();
-    render();
-  });
+  $("restart").addEventListener("click", () =>
+    askReset("Ще загубиш напредъка си и ще започнеш от първата задача.", "mult"));
   $("toSteps").addEventListener("click", () => {
     audio();
     st.phase = "steps";
@@ -335,8 +330,24 @@
     save();
     render();
   });
-  $("again").addEventListener("click", () => {
+  $("again").addEventListener("click", () =>
+    askReset("Кодът ще се скрие и ще трябва да решиш всички задачи отново.", "intro"));
+
+  // Ask before the progress or the result is cleared.
+  const ask = $("confirm");
+  let resetTo = "intro"; // the phase that starts after "yes"
+  function askReset(text, phase) {
+    $("confirmText").textContent = text;
+    resetTo = phase;
+    ask.showModal();
+  }
+  $("confirmNo").addEventListener("click", () => ask.close());
+  ask.addEventListener("click", (e) => { if (e.target === ask) ask.close(); }); // tap outside the box
+  $("confirmYes").addEventListener("click", () => {
+    audio();
+    ask.close();
     st = fresh();
+    st.phase = resetTo;
     save();
     render();
   });
