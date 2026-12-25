@@ -217,9 +217,10 @@ body:not([data-phase="done"]) .body:has(+ .msg:not(:empty)) .label { visibility:
 /* Secret formula */
 .tags {
   list-style: none; width: 100%; margin: 4px 0 18px; padding: 0;
-  display: grid; grid-template-columns: repeat(auto-fill, minmax(70px, 1fr)); gap: 10px;
+  display: flex; flex-wrap: wrap; justify-content: center; gap: 10px;
 }
 .tags li {
+  flex: 0 0 calc((100% - 20px) / 3); /* 3 + 2 cards */
   position: relative; padding: 16px 4px 8px; border-radius: 10px; text-align: center;
   background: var(--cream); color: var(--wine); box-shadow: 0 4px 0 var(--key-edge);
 }

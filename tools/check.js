@@ -13,7 +13,7 @@ function verify(code, seed) {
   const pz = Puzzle.generate(code, seed);
   const q = pz.questions;
   const problems = [];
-  if (q.length !== 15) problems.push("not 15 questions");
+  if (q.length !== Puzzle.COUNT) problems.push("not " + Puzzle.COUNT + " questions");
   if (q[0].sign !== 1) problems.push("first sign is not +");
   let run = 0;
   for (const it of q) {
@@ -31,20 +31,27 @@ const arg = process.argv[2];
 
 if (arg === "--all") {
   const t0 = Date.now();
+  const none = [];
   let bad = 0, repeats = 0, over = 0, slowest = 0, slowCode = "";
   const minus = {};
   for (let c = 0; c <= 999; c++) {
     const code = String(c).padStart(3, "0");
     const t = Date.now();
-    const { pz, problems, max } = verify(code, CONFIG.seed);
+    let result = null;
+    try { result = verify(code, CONFIG.seed); } catch (e) {
+      if (!/^No puzzle found/.test(e.message)) throw e;
+    }
     const dt = Date.now() - t;
     if (dt > slowest) { slowest = dt; slowCode = code; }
+    if (!result) { none.push(code); continue; }
+    const { pz, problems, max } = result;
     if (problems.length) { bad++; console.log(code, problems.join(", ")); }
     if (pz.repeats) repeats++;
     if (max > 999) over++;
     minus[pz.minusCount] = (minus[pz.minusCount] || 0) + 1;
   }
   console.log("Codes checked: 1000, failed: " + bad);
+  console.log("Codes with no puzzle: " + none.length + (none.length ? " (lowest " + none[0] + ")" : ""));
   console.log("Codes that need a repeated question: " + repeats);
   console.log("Codes with a running total above 999: " + over);
   console.log("Number of subtractions -> codes:", minus);

@@ -1,10 +1,12 @@
 /*
  * Puzzle generator.
  *
- * Makes 15 single-digit multiplication questions (factors 2..9) and a +/- sign
+ * Makes 5 single-digit multiplication questions (factors 2..9) and a +/- sign
  * for each answer, so that:
- *   + answer1 ± answer2 ± ... ± answer15 = padlock code
+ *   + answer1 ± answer2 ± ... ± answer5 = padlock code
  * The running total never goes below 0 (and stays at 999 or less when possible).
+ *
+ * Five questions can make 405 at most (5 x 81), so higher codes have no puzzle.
  *
  * The result depends only on (code, seed), so every device gets the same puzzle.
  * Works in the browser (window.Puzzle) and in Node (require("./puzzle.js")).
@@ -12,11 +14,11 @@
 (function (root) {
   "use strict";
 
-  const COUNT = 15;
+  const COUNT = 5;
   const MIN = 2;
   const MAX = 9;
   const CAP = 999;
-  const MINUS_RANGE = [4, 7]; // preferred number of subtractions
+  const MINUS_RANGE = [2, 2]; // preferred number of subtractions
 
   const PAIRS = [];
   for (let a = MIN; a <= MAX; a++) for (let b = a; b <= MAX; b++) PAIRS.push([a, b]);

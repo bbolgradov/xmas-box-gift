@@ -1,7 +1,7 @@
 # Заключеният подарък (The locked gift)
 
 A Christmas puzzle game in Bulgarian. A QR code on a 3D-printed gift box opens it.
-The player solves 15 single-digit multiplication questions, then adds and subtracts
+The player solves 5 single-digit multiplication questions, then adds and subtracts
 the answers step by step. The final result is the 3-digit padlock code.
 
 Plain static files. No build step and no dependencies (fonts load from Google Fonts).
@@ -11,7 +11,7 @@ Plain static files. No build step and no dependencies (fonts load from Google Fo
 | File | What it does |
 |---|---|
 | `config.js` | **The settings: padlock code, nephew's name, seed.** |
-| `puzzle.js` | Makes the 15 questions and the +/− formula from the code and seed. |
+| `puzzle.js` | Makes the 5 questions and the +/− formula from the code and seed. |
 | `game.js` | Game screens, keypad, hints, sounds, snow, saved progress. |
 | `index.html`, `style.css` | The page. |
 | `tools/check.js` | Prints the questions and the full solution, and tests all codes. |
@@ -23,7 +23,7 @@ Edit `config.js`:
 ```js
 var GAME_CONFIG = {
   name: "Ники",   // shown as "Здравей, Ники!" ("" = no name)
-  code: "427",    // the padlock code, 000..999
+  code: "152",    // the padlock code, best 000..170
   seed: 1,        // change it for different questions with the same code
 };
 ```
@@ -34,8 +34,10 @@ Then print the solution and check it:
 node tools/check.js
 ```
 
-Best codes: **000–499** (15 different questions, 4–7 subtractions).
-Codes 500–749 have fewer subtractions. Codes 750–999 need some repeated questions.
+Best codes: **000–170** (5 different questions, 2 subtractions).
+Codes 171–256 have 1 or 2 subtractions. Codes 257–322 have 1 at most.
+Most codes 323–405 need repeated questions or do not work.
+Codes above 405 do not work, because 5 × 9 × 9 = 405.
 
 ## 2. Try it on your computer
 
